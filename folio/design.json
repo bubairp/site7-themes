@@ -1,6 +1,7 @@
 {
   "handle": "folio",
   "name": "Folio",
+  "parent": "site7",
   "version": "0.1.0",
   "description": "A printed monograph: a stone-grey canvas, condensed Archivo slab headlines, Ink hairlines, square photos and one signal yellow for the main action.",
   "contract": "1",

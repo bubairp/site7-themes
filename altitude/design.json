@@ -1,6 +1,7 @@
 {
   "handle": "altitude",
   "name": "Altitude",
+  "parent": "site7",
   "version": "0.1.0",
   "description": "A night canvas with light interludes, regular-weight Inter, one blue for buttons, pills and hairlines, with scroll and slider interaction.",
   "contract": "1",

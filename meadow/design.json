@@ -1,6 +1,7 @@
 {
   "handle": "meadow",
   "name": "Meadow",
+  "parent": "site7",
   "version": "0.1.0",
   "description": "A white canvas with one bright green, Josefin Sans headings over Inter, rounded flat cards, a green hero and a black footer.",
   "contract": "1",

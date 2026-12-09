@@ -1,6 +1,7 @@
 {
   "handle": "harbor",
   "name": "Harbor",
+  "parent": "site7",
   "version": "0.1.0",
   "description": "A crisp white canvas, graphite sections with a blue glow, one sans family and a single vivid blue.",
   "contract": "1",
