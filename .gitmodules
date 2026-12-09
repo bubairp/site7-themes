@@ -1,0 +1,4 @@
+[submodule "site7"]
+	path = site7
+	url = https://github.com/bubairp/site7-base-theme.git
+	branch = main
