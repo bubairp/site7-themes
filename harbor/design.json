@@ -5,5 +5,15 @@
   "version": "0.1.0",
   "description": "A crisp white canvas, graphite sections with a blue glow, one sans family and a single vivid blue.",
   "contract": "1",
-  "reference": "Refero style \"Arcade\" (arcade.software), adapted"
+  "reference": "Refero style \"Arcade\" (arcade.software), adapted",
+  "defaults": {
+    "colours": {
+      "primary": "#2142e7"
+    },
+    "fonts": {
+      "body": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
+      "heading": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
+      "button": "\"Inter Variable\", \"Inter\", system-ui, sans-serif"
+    }
+  }
 }

@@ -5,5 +5,15 @@
   "version": "0.1.0",
   "description": "A night canvas with light interludes, regular-weight Inter, one blue for buttons, pills and hairlines, with scroll and slider interaction.",
   "contract": "1",
-  "reference": "Refero style \"Mercury \u2014 Mountain Top Command Center\" (mercury.com), adapted"
+  "reference": "Refero style \"Mercury — Mountain Top Command Center\" (mercury.com), adapted",
+  "defaults": {
+    "colours": {
+      "primary": "#5266eb"
+    },
+    "fonts": {
+      "body": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
+      "heading": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
+      "button": "\"Inter Variable\", \"Inter\", system-ui, sans-serif"
+    }
+  }
 }

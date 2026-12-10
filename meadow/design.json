@@ -5,5 +5,15 @@
   "version": "0.1.0",
   "description": "A white canvas with one bright green, Josefin Sans headings over Inter, rounded flat cards, a green hero and a black footer.",
   "contract": "1",
-  "reference": "The Site7 product site (craftsite-one): its colours, type, container and spacing"
+  "reference": "The Site7 product site (craftsite-one): its colours, type, container and spacing",
+  "defaults": {
+    "colours": {
+      "primary": "#22c55e"
+    },
+    "fonts": {
+      "body": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
+      "heading": "\"Josefin Sans Variable\", \"Josefin Sans\", system-ui, sans-serif",
+      "button": "\"Inter Variable\", \"Inter\", system-ui, sans-serif"
+    }
+  }
 }

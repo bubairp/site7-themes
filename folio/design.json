@@ -5,5 +5,15 @@
   "version": "0.1.0",
   "description": "A printed monograph: a stone-grey canvas, condensed Archivo slab headlines, Ink hairlines, square photos and one signal yellow for the main action.",
   "contract": "1",
-  "reference": "Refero styles Yllw (primary), Brex, Dash Digital Studio, Pentagram and VALIENTE BRANDS, synthesised"
+  "reference": "Refero styles Yllw (primary), Brex, Dash Digital Studio, Pentagram and VALIENTE BRANDS, synthesised",
+  "defaults": {
+    "colours": {
+      "primary": "#ffdd00"
+    },
+    "fonts": {
+      "body": "\"Archivo Variable\", \"Archivo\", \"Helvetica Neue\", Arial, sans-serif",
+      "heading": "\"Archivo Variable\", \"Archivo\", \"Helvetica Neue\", Arial, sans-serif",
+      "button": "\"Archivo Variable\", \"Archivo\", \"Helvetica Neue\", Arial, sans-serif"
+    }
+  }
 }
