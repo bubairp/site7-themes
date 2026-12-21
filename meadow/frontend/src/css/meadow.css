@@ -106,17 +106,6 @@
   -webkit-mask: var(--icon-url) center / contain no-repeat;
   mask: var(--icon-url) center / contain no-repeat;
 }
-.service-card-icon[data-icon-mask] {
-  --icon-inset: 12px;
-}
-/* Universal Card "Icon Top": the reference shows the icon on its own (an SVG's own tile,
-   if it has one), not in the Theme's bordered circle, which the full-size mask overlapped */
-.ucard--iconTop .aspect-square {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-}
 
 /* =========================================
    Container: 1230px including 16px gutters at every width (the reference's
@@ -133,17 +122,14 @@
 
 /* Newsletter band (_includes/footer/newsletter.twig): its title and text are sized with
    utilities, so these sit unlayered. Same h2 scale and 16px Inter as every other block. */
-.newsletter-title,
 #footer h2.font-heading {
   font-size: 2rem;
   line-height: 1.3;
 }
 @media (width >= 768px) {
-  .newsletter-title,
   #footer h2.font-heading { font-size: 2.25rem; }
 }
 @media (width >= 1024px) {
-  .newsletter-title,
   #footer h2.font-heading { font-size: 2.6rem; }
 }
 /* Newsletter form (_components/newsletter-form.twig): its wrapper and field are fixed
@@ -407,56 +393,6 @@ div.sm\:rounded-full:has(input[type="email"]) .wf-submit-btn {
     line-height: 1.625;
   }
 
-  :is(.split-text, .cta-text, .service-card-text) :is(p, li),
-  :is(.service-card-text, .post-card-text) {
-    font-size: 1rem;
-    line-height: 1.625;
-  }
-  :is(.service-card-text, .post-card-text) {
-    line-height: 1.5;
-  }
-
-  :is(.service-card-title, .post-card-title, .project-card-title) {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-  @media (min-width: 1024px) {
-    :is(.service-card-title, .post-card-title, .project-card-title) { font-size: 1.5rem; }
-  }
-
-  .block-heading-title.cta-title {
-    font-size: 2rem;
-    line-height: 1.3;
-  }
-  @media (min-width: 768px) {
-    .block-heading-title.cta-title { font-size: 2.25rem; }
-  }
-  @media (min-width: 1024px) {
-    .block-heading-title.cta-title { font-size: 2.6rem; }
-  }
-
-  .testimonial-quote,
-  .testimonial-quote :is(p, li) {
-    font-family: var(--body-font-family);
-    font-size: 1rem;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 1.625;
-    color: var(--text-body);
-  }
-  [data-theme="dark"] :is(.testimonial-quote, .testimonial-quote p) {
-    color: rgb(255 255 255 / 0.9);
-  }
-
-  .tw-accordion-item > button,
-  .tw-accordion-item > button > span {
-    font-size: 1.125rem;
-  }
-  @media (min-width: 768px) {
-    .tw-accordion-item > button,
-    .tw-accordion-item > button > span { font-size: 1.25rem; }
-  }
-
   /* [class] outranks the Theme's .footer-main :is(…, button > span), which builds later */
   .footer-main button[class] > span {
     font-size: 1.125rem;
@@ -472,100 +408,8 @@ div.sm\:rounded-full:has(input[type="email"]) .wf-submit-btn {
   .headerMain .simple-rp-menu.simple-rp-menu .menu-ul > li :is(a, span).menu-link {
     @apply no-underline!;
   }
-
-  /* Process steps (ourProcess): the reference's green rounded square with a dark icon, a
-     4px white border and a soft shadow; the number on a white disc with a green ring.
-     The Theme's rules (blocks.css) build later, hence the doubled classes. A step colour
-     set in the CMS (inline !important) still wins. */
-  /* Only the !important colours here (an earlier layer wins !important); the rest is
-     unlayered at the end of this file, as the Theme's rule sits in the utilities layer. */
-  .ourProcess .w-20.h-20.h-20.bg-primary {
-    background-color: var(--primary) !important;
-  }
-  .ourProcess .w-20.h-20.h-20 > .rounded-full {
-    color: var(--primary) !important;
-  }
-
-  /* Testimonials (the reference's card): slate-100, 32px corners, 36px padding, no quote
-     mark; the person first (64px avatar, Josefin name, amber stars), the quote below in
-     muted Inter. White cards on a coloured section. */
-  .testimonial-card {
-    padding: 36px;
-    border-radius: 2rem;
-    background-color: var(--neutral-100);
-  }
-  .bg-\[var\(--cms-bg\)\] .testimonial-card {
-    background-color: #ffffff;
-  }
   .testimonial-mark {
     display: none;
-  }
-  .testimonial-person {
-    order: -1;
-    margin-bottom: 20px;
-    padding-top: 0;
-    border-top: 0;
-  }
-  .testimonial-person picture,
-  .testimonial-avatar {
-    width: 64px;
-    height: 64px;
-  }
-  .testimonial-name {
-    font-family: var(--heading-font-family);
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-  .testimonial-quote,
-  .testimonial-quote :is(p, li) {
-    margin-bottom: 0;
-    color: var(--neutral-600);
-  }
-
-  /* CTA banner: the reference's green box (32px corners, dark text, slate-night main
-     button, white second one) when the CMS sets no box colour on a light section */
-  .cta-box.is-rounded {
-    border-radius: 2rem;
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) {
-    background-color: var(--primary);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) :is(.cta-title, h2, h3) {
-    color: var(--text-strong);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .cta-text,
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .cta-text :is(p, li) {
-    color: rgb(18 21 25 / 0.8);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .tw-btn-primary {
-    background-color: #1e2939;
-    color: #ffffff;
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .tw-btn-primary:hover {
-    background-color: #0f172a;
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) :is(.tw-btn-secondary, .tw-btn-outline-dark, .tw-btn-outline-secondary, .tw-btn-outline-primary, .tw-btn-light, .tw-btn-white) {
-    border-color: transparent;
-    background-color: #ffffff;
-    color: var(--text-strong);
-  }
-
-  /* Services list view: rows 20px / 28px instead of 28px / 36px */
-  .service-list-row {
-    padding-block: 20px;
-  }
-  @media (min-width: 1024px) {
-    .service-list-row { padding-block: 28px; }
-  }
-
-  /* Client logos, the reference's row: full-colour marks (no grey filter), no hairlines,
-     evenly spaced; sized by their own proportions (the Theme's --logo-* scale, smaller
-     than its default: 18–40px tall, 128px wide at most); a slight lift on hover */
-  .logos-section {
-    --logo-area: 2800;
-    --logo-min-h: 18px;
-    --logo-max-h: 40px;
-    --logo-max-w: 128px;
   }
   .logo-item {
     min-height: 64px;
@@ -622,32 +466,4 @@ div.sm\:rounded-full:has(input[type="email"]) .wf-submit-btn {
   .tw-btn-lg {
     @apply px-8 py-4 text-base;
   }
-}
-
-/* =========================================
-   Unlayered: these Theme rules sit in the utilities layer (or are Meadow's own unlayered
-   icon-mask default), so a components-layer rule can't reach them.
-   ========================================= */
-
-/* Process step box: 12px corners, a 4px white border, a soft shadow; a dark icon; the
-   number on a white disc with a green ring */
-.ourProcess .w-20.h-20.bg-primary {
-  border: 4px solid #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-}
-.ourProcess .w-20.h-20 [data-icon-mask]::after {
-  background-color: var(--text-strong);
-}
-.ourProcess .w-20.h-20 > .rounded-full {
-  border-color: var(--primary);
-  background-color: #ffffff;
-  font-family: var(--body-font-family);
-  font-weight: 700;
-}
-
-/* Testimonial stars: the reference's amber, not the accent */
-.testimonial-rating,
-:is(.testimonial-rating, .product-card-rating) .text-warning {
-  color: #ffb834;
 }

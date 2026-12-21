@@ -123,15 +123,6 @@
   -webkit-mask: var(--icon-url) center / contain no-repeat;
   mask: var(--icon-url) center / contain no-repeat;
 }
-.service-card-icon[data-icon-mask] {
-  --icon-inset: 12px;
-}
-.ucard--iconTop .aspect-square {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-}
 
 /* =========================================
    Container: 1360px including gutters (16 / 24 / 40px). Unlayered, so it beats the
@@ -635,21 +626,6 @@
       padding-bottom: 0.4em;
     }
   }
-  /* Heading + content block: the same slab, its text on a 7-column measure */
-  .heading-content-title {
-    font-size: clamp(2.5rem, 6.4vw, 6.25rem);
-    line-height: 0.9;
-    letter-spacing: -0.028em;
-    text-transform: uppercase;
-    text-align: left;
-  }
-  .heading-content-text {
-    max-width: 44rem;
-    margin-inline: 0;
-    text-align: left;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
 
   .section-eyebrow {
     margin-bottom: 20px;
@@ -666,46 +642,6 @@
   }
   [data-theme="dark"] .section-eyebrow {
     color: var(--on-dark);
-  }
-
-  /* ---------------------------------------------------------------- hairline index rows */
-  .service-list {
-    border-top: 1px solid var(--line);
-  }
-  .service-list-row {
-    padding-block: 24px;
-    border-bottom: 1px solid var(--line);
-  }
-  @media (min-width: 1024px) {
-    .service-list-row { padding-block: 32px; }
-  }
-  .service-list-index {
-    font-family: var(--body-font-family);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text-strong);
-  }
-  .service-list-title {
-    font-stretch: var(--folio-stretch);
-    font-weight: 500;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    transition: transform 0.2s var(--folio-ease);
-  }
-  .service-list-text {
-    color: var(--text-muted);
-  }
-  a.service-list-row:hover .service-list-title,
-  a.service-list-row:hover .service-list-arrow {
-    color: var(--text-strong);
-  }
-  a.service-list-row:hover .service-list-title {
-    transform: translateX(4px);
-  }
-  a.service-list-row:hover .service-list-arrow {
-    transform: translateX(6px);
   }
 
   /* ---------------------------------------------------------------- cards
@@ -740,118 +676,13 @@
     border-radius: 0;
     background: none;
   }
-  :is(.service-card-title, .post-card-title, .project-card-title) {
-    font-stretch: 100%;
-    font-size: 1.375rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-  @media (min-width: 1024px) {
-    :is(.service-card-title, .post-card-title, .project-card-title) { font-size: 1.625rem; }
-  }
   :is(.post-card, .project-card):hover :is(.post-card-title, .project-card-title) {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-
-  /* Universal cards: flat Paper sheets (Stone sheets on a Paper section) */
-  .ucard {
-    box-shadow: none;
-  }
-  .ucard-look--softShadow,
-  .ucard-look--highlighted {
-    box-shadow: none;
-  }
-  .ucard-look--outlined {
-    border-color: var(--text-strong);
-  }
-
-  /* ---------------------------------------------------------------- testimonials */
-  .testimonial-card {
-    padding: 28px;
-    border: 0;
-    border-radius: var(--radius-card);
-    box-shadow: none;
-  }
-  @media (min-width: 1024px) {
-    .testimonial-card { padding: 32px; }
-  }
   .testimonial-mark {
     display: none;
-  }
-  .testimonial-quote,
-  .testimonial-quote :is(p, li) {
-    font-family: var(--heading-font-family);
-    font-size: 1.5rem;
-    font-stretch: var(--folio-stretch);
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: var(--text-strong);
-  }
-  @media (min-width: 1024px) {
-    .testimonial-quote,
-    .testimonial-quote :is(p, li) { font-size: 1.75rem; }
-  }
-  [data-theme="dark"] :is(.testimonial-quote, .testimonial-quote p) {
-    color: var(--on-dark);
-  }
-  .testimonial-person {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-  .testimonial-person picture,
-  .testimonial-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 2px;
-  }
-  .testimonial-person picture img,
-  .testimonial-avatar img {
-    border-radius: 2px;
-  }
-  .testimonial-name {
-    font-size: 0.9375rem;
-    font-weight: 500;
-  }
-  .testimonial-role {
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  /* ---------------------------------------------------------------- CTA banner
-     A light section's CTA box becomes a Carbon band with a slab title; a CMS box colour or
-     a dark section keeps its own look. */
-  .cta-box {
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) {
-    background-color: var(--surface-dark);
-    color: var(--on-dark);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) :is(.cta-title, h2, h3) {
-    color: var(--on-dark);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .cta-text,
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .cta-text :is(p, li) {
-    color: var(--on-dark-muted);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) .tw-btn-primary {
-    border-color: var(--primary);
-  }
-  .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg) :is(.tw-btn-secondary, .tw-btn-outline-dark, .tw-btn-outline-secondary, .tw-btn-outline-primary) {
-    border-color: var(--on-dark);
-    color: var(--on-dark);
-  }
-  .cta-title {
-    text-transform: uppercase;
-    line-height: 0.92;
   }
 
   /* ---------------------------------------------------------------- client logos
@@ -872,27 +703,6 @@
   }
   .logo-row > .logo-item + .logo-item {
     border-left: 1px solid var(--line);
-  }
-
-  /* ---------------------------------------------------------------- FAQ: hairline rows */
-  .tw-accordion-item {
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .tw-accordion-item:first-child {
-    border-top: 1px solid var(--line);
-  }
-  .tw-accordion-item > button,
-  .tw-accordion-item > button > span {
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
-  @media (min-width: 768px) {
-    .tw-accordion-item > button,
-    .tw-accordion-item > button > span { font-size: 1.5rem; }
   }
 
   /* ---------------------------------------------------------------- forms */
@@ -934,31 +744,11 @@
 
 /* Leftover soft shapes from the Theme's own CSS: tags, filters, menu hovers, dropdowns,
    the header search field, accordion cards and slider arrows (DESIGN.md §5) */
-.work-card-tags li,
-.filter-pill,
-.headerMain .menu-link,
-.dropdown-menu,
-.dropdown-menu .menu-link,
-.headerMain .search-field .tw-input,
-.tw-accordion-item,
-.tw-accordion-button,
-.swiper-button-next.rounded-full,
-.swiper-button-prev.rounded-full {
+.work-card-tags li,.filter-pill,.headerMain .menu-link,.dropdown-menu,.dropdown-menu .menu-link,.headerMain .search-field .tw-input,.swiper-button-next.rounded-full,.swiper-button-prev.rounded-full {
   border-radius: var(--radius-base);
 }
-.social-dot,
-.project-card-arrow,
-.product-card-tag,
-.work-card-eyebrow,
-.slider-nav-btn,
-.swiper-button-next,
-.swiper-button-prev,
-textarea.tw-form-control {
+.social-dot,.project-card-arrow,.product-card-tag,.work-card-eyebrow,.swiper-button-next,.swiper-button-prev,textarea.tw-form-control {
   border-radius: var(--radius-base);
-}
-.tw-accordion .tw-accordion-item,
-.tw-accordion .tw-accordion-item > button {
-  border-radius: var(--radius-card);
 }
 #offcanvasRight .menu-link,
 #offcanvasRight .dropdown-menu {
@@ -967,8 +757,7 @@ textarea.tw-form-control {
 
 /* Drafting grid (folio.js): a hairline grid behind the hero slab and the Carbon CTA band;
    cells fill under the pointer and fade, with a crosshair and a coordinate readout */
-.hero-folio-slide,
-.cta-box {
+.hero-folio-slide {
   position: relative;
   isolation: isolate;
 }
@@ -999,8 +788,7 @@ textarea.tw-form-control {
 .folio-grid-readout.is-on {
   opacity: 1;
 }
-[data-theme="dark"] .folio-grid-readout,
-.cta-box .folio-grid-readout {
+[data-theme="dark"] .folio-grid-readout {
   color: var(--on-dark-muted);
 }
 /* Photo frames (card media wrappers) are square like the photos inside them */
@@ -1014,10 +802,6 @@ textarea.tw-form-control {
 .filter-pill.active {
   background-color: var(--text-strong);
   color: var(--surface);
-}
-/* Photos are square-cornered; avatars and logos keep their own shapes */
-:where(main) img:not(.testimonial-avatar, [class*="avatar"], .logo-mark, .rounded-full) {
-  border-radius: 0;
 }
 
 /* No blur anywhere (DESIGN.md §1 reject list): the header bar is solid, and the overlays
@@ -1361,9 +1145,6 @@ textarea.tw-form-control {
 :where(main, .footer-main, .headerMain, #offcanvasRight) .rounded-full:not(input, img, .tw-spinner-border, .swiper-pagination-bullet, .animate-spin) {
   border-radius: 2px;
 }
-.service-card-icon {
-  border-radius: 2px;
-}
 
 /* Newsletter form (_components/newsletter-form.twig): its wrapper and field are fixed
    sm:rounded-full / rounded-full classes */
@@ -1386,27 +1167,9 @@ div.sm\:rounded-full:has(input[type="email"]) .wf-submit-btn {
   text-transform: uppercase;
 }
 
-/* Process steps: large condensed numerals, no discs. A CMS step colour still wins. */
-.ourProcess .w-20.h-20.bg-primary {
-  border-radius: 2px;
-  box-shadow: none;
-}
-.ourProcess .w-20.h-20 [data-icon-mask]::after {
-  background-color: var(--on-primary);
-}
-
 /* Photos everywhere: 0px. Avatars and logos keep their own shapes. */
 :is(.post-card-media, .project-card-media, .hero-split-media, .page-hero-media) :is(img, picture, video) {
   border-radius: 0;
-}
-
-/* Testimonial and rating stars: Ink, not a colour */
-.testimonial-rating,
-:is(.testimonial-rating, .product-card-rating) .text-warning {
-  color: var(--text-strong);
-}
-[data-theme="dark"] .testimonial-rating {
-  color: var(--on-dark);
 }
 
 /* =========================================================================
@@ -1430,249 +1193,6 @@ main {
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
-}
-
-/* ---------------------------------------------------------------- services, grid view
-   Cards become a numbered index: one row per service between Ink rules, the title as a
-   slab, the text beside it, an arrow at the end. Hover floods the row with Ink. */
-.services-gridView .container .grid:has(> .service-card),
-.services-gridView .container .grid:has(> * > .service-card) {
-  display: block;
-  counter-reset: folio-row;
-  border-top: 1px solid var(--line);
-}
-.services-gridView .service-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 28px;
-  align-items: baseline;
-  gap: 10px 20px;
-  padding: 26px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background-color: transparent;
-  background-image: linear-gradient(var(--text-strong), var(--text-strong));
-  background-repeat: no-repeat;
-  background-position: 50% 100%;
-  background-size: 100% 0%;
-  box-shadow: none;
-  text-align: left;
-  counter-increment: folio-row;
-  transition: background-size 0.45s var(--folio-ease), color 0.25s var(--folio-ease), padding 0.45s var(--folio-ease);
-}
-.services-gridView .service-card::before {
-  content: counter(folio-row, decimal-leading-zero);
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-.services-gridView .service-card-icon {
-  display: none;
-}
-.services-gridView .service-card-title {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0;
-  font-size: clamp(1.75rem, 4vw, 3.5rem);
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-.services-gridView .service-card-text,
-.services-gridView .service-card-text :is(p, li) {
-  grid-column: 2;
-  grid-row: 2;
-  max-width: 34rem;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--text-body);
-}
-.services-gridView .service-card-link {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  font-size: 0;
-}
-.services-gridView .service-card-link i {
-  font-size: 1.5rem;
-}
-@media (min-width: 1024px) {
-  .services-gridView .service-card {
-    grid-template-columns: 72px minmax(0, 6fr) minmax(0, 5fr) 40px;
-    padding: 34px 0;
-  }
-  .services-gridView .service-card-text {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: center;
-  }
-  .services-gridView .service-card-link {
-    grid-column: 4;
-  }
-}
-@media (hover: hover) {
-  .services-gridView .service-card:hover {
-    padding-inline: 20px;
-    background-size: 100% 100%;
-    color: var(--surface);
-  }
-  .services-gridView .service-card:hover :is(.service-card-title, .service-card-link i) {
-    color: var(--primary);
-  }
-  .services-gridView .service-card:hover .service-card-text {
-    color: var(--neutral-200);
-  }
-}
-.services-gridView[data-theme="dark"] .service-card {
-  background-image: linear-gradient(var(--on-dark), var(--on-dark));
-}
-
-/* ---------------------------------------------------------------- process steps
-   Cards become chapters: a big condensed numeral on a rule, the title and text below,
-   left-aligned; icon tiles and number discs go. A CMS step colour still colours the
-   numeral (it sets --step-indicator-color). */
-.ourProcess .process-container-inner > * {
-  text-align: left;
-}
-.ourProcess .process-container-inner .flex.flex-col.h-full {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none !important;
-  text-align: left;
-}
-/* The icon tile can carry a CMS colour inline with !important, so it is hidden and the
-   numeral is drawn from a counter instead */
-.ourProcess {
-  counter-reset: folio-step;
-}
-.ourProcess .w-20.h-20 {
-  display: none !important;
-}
-/* every layout (cards, timeline, vertical steps, zigzag): the element that held the tile
-   carries the numeral */
-.ourProcess :has(> .w-20.h-20) {
-  counter-increment: folio-step;
-}
-.ourProcess :has(> .w-20.h-20)::before {
-  content: counter(folio-step, decimal-leading-zero);
-  display: block;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--heading-font-family);
-  font-size: clamp(4.5rem, 8vw, 7.5rem);
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: var(--text-strong);
-}
-[data-theme="dark"] .ourProcess :has(> .w-20.h-20)::before {
-  color: var(--on-dark);
-}
-/* timeline (slider): no connecting line through the old tiles; numerals left-aligned */
-.ourProcess .swiper-slide {
-  text-align: left;
-}
-/* the slide's own connecting line (before: utilities) would turn the numeral into a bar */
-.ourProcess .swiper-slide:has(> .w-20.h-20)::before {
-  position: static;
-  inset: auto;
-  height: auto;
-  background: none;
-  opacity: 1;
-}
-.ourProcess .step-title {
-  font-size: 1.5rem;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.ourProcess .step-description {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-.ourProcess .process-container-inner [class*="rounded-full"]:not(.absolute) {
-  margin-top: 16px;
-  padding: 4px 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: none;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------------- testimonials
-   The first quote is a full-width pull quote set as a slab; the rest sit as a ruled grid
-   of quotes. A giant condensed quotation mark opens each one. */
-.testimonials-section .grid > :first-child:not(:only-child) {
-  grid-column: 1 / -1;
-}
-@media (min-width: 768px) {
-  .testimonials-section .grid:has(> :first-child:not(:only-child)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.testimonials-section .grid > :first-child .testimonial-card {
-  padding: 0 0 40px;
-  background: none;
-}
-.testimonials-section .grid > :first-child :is(.testimonial-quote, .testimonial-quote p) {
-  max-width: 22ch;
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-.testimonial-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 0 !important;
-}
-.testimonial-card::before {
-  content: "\201C";
-  display: block;
-  height: 0.45em;
-  margin-bottom: 16px;
-  font-family: var(--heading-font-family);
-  font-size: 6rem;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.85;
-  color: var(--text-strong);
-}
-[data-theme="dark"] .testimonial-card::before {
-  color: var(--on-dark);
-}
-.testimonial-person {
-  margin-top: auto;
-}
-
-/* ---------------------------------------------------------------- team
-   Portraits in greyscale that take their colour on hover; names in condensed caps */
-.team-section img:not([class*="avatar"]) {
-  filter: grayscale(1) contrast(1.05);
-  transition: filter 0.5s var(--folio-ease);
-}
-.team-section :is(a, .group, .swiper-slide, .grid > *):hover img {
-  filter: none;
-}
-.team-section :is(h3, h4) {
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
 }
 
 /* ---------------------------------------------------------------- client logos
@@ -1702,128 +1222,6 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .folio-marquee-track { animation: none; }
 }
-
-/* ---------------------------------------------------------------- accordion
-   Each question is a ruled row on three columns: its number, the question as a condensed
-   slab, and a drawn "+" that turns to "×" when open (the Theme's chevron is hidden). The
-   answer hangs under the question, not under the number. Hover nudges the question and
-   turns the "+"; an open item gets a heavier rule above it. */
-.tw-accordion {
-  counter-reset: folio-q;
-}
-.tw-accordion-item {
-  counter-increment: folio-q;
-  transition: border-color 0.2s;
-}
-.tw-accordion .tw-accordion-item > button {
-  display: grid !important;
-  grid-template-columns: 36px minmax(0, 1fr) 24px;
-  align-items: center;
-  column-gap: 12px;
-  width: 100%;
-  padding: 22px 0 !important;
-  border: 0 !important;
-  background: none !important;
-  color: var(--text-strong) !important;
-  text-align: left;
-  cursor: pointer;
-}
-.tw-accordion .tw-accordion-item > button::before {
-  content: counter(folio-q, decimal-leading-zero);
-  grid-column: 1;
-  grid-row: 1;
-  align-self: start;
-  padding-top: 0.45em;
-  font-family: var(--body-font-family);
-  font-size: 0.75rem;
-  font-stretch: 100%;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-.tw-accordion .tw-accordion-item > button > span {
-  grid-column: 2;
-  grid-row: 1;
-  font-family: var(--heading-font-family);
-  font-size: clamp(1.25rem, 2.2vw, 2rem) !important;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500 !important;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  transition: transform 0.3s var(--folio-ease);
-}
-.tw-accordion .tw-accordion-item > button > svg {
-  display: none !important;
-}
-.tw-accordion .tw-accordion-item > button::after {
-  content: "";
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  width: 18px;
-  height: 18px;
-  background:
-    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
-  transition: transform 0.35s var(--folio-ease);
-}
-.tw-accordion .tw-accordion-item > button:is(.is-open, [aria-expanded="true"])::after {
-  transform: rotate(135deg);
-}
-@media (hover: hover) {
-  .tw-accordion .tw-accordion-item > button:hover > span {
-    transform: translateX(8px);
-  }
-  .tw-accordion .tw-accordion-item > button:not(.is-open, [aria-expanded="true"]):hover::after {
-    transform: rotate(90deg);
-  }
-}
-.tw-accordion .tw-accordion-item:has(> button:is(.is-open, [aria-expanded="true"])) {
-  border-top-width: 2px !important;
-}
-.tw-accordion .tw-accordion-item .tw-accordion-body {
-  padding: 0 32px 26px 48px !important;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--text-body);
-}
-.tw-accordion .tw-accordion-item .tw-accordion-body > * {
-  max-width: 60ch;
-}
-@media (min-width: 768px) {
-  .tw-accordion .tw-accordion-item > button {
-    grid-template-columns: 64px minmax(0, 1fr) 32px;
-    column-gap: 16px;
-    padding-block: 28px !important;
-  }
-  .tw-accordion .tw-accordion-item .tw-accordion-body {
-    padding-left: 80px !important;
-  }
-}
-[data-theme="dark"] .tw-accordion .tw-accordion-item > button {
-  color: var(--on-dark) !important;
-}
-[data-theme="dark"] .tw-accordion .tw-accordion-item .tw-accordion-body {
-  color: var(--on-dark-muted);
-}
-
-/* ---------------------------------------------------------------- editorial card grids
-   Blogs open with a feature story across two columns; case studies alternate wide and
-   narrow columns (7 / 5, then 5 / 7). Titles in condensed caps. */
-@media (min-width: 1024px) {
-  .entry-type.casestudies .block-section .grid[class*="grid-cols-2"] {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .entry-type.casestudies .block-section .grid[class*="grid-cols-2"] > :nth-child(4n + 1),
-  .entry-type.casestudies .block-section .grid[class*="grid-cols-2"] > :nth-child(4n + 4) {
-    grid-column: span 7;
-  }
-  .entry-type.casestudies .block-section .grid[class*="grid-cols-2"] > :nth-child(4n + 2),
-  .entry-type.casestudies .block-section .grid[class*="grid-cols-2"] > :nth-child(4n + 3) {
-    grid-column: span 5;
-  }
-}
 :is(.post-card-title, .project-card-title, .work-card h3) {
   text-transform: uppercase;
   font-stretch: var(--folio-stretch);
@@ -1834,460 +1232,6 @@ main {
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
-}
-
-/* ---------------------------------------------------------------- journal strip
-   Blogs, grid view: the posts run as one horizontal strip of tall plates. On desktop
-   folio.js pins the section and slides the strip as you scroll (.is-strip-pinned); on
-   phones, or with reduced motion, it is a scroll-snap row you swipe. */
-.entry-type.blogs .block-section .grid:has(> * > .post-card),
-.entry-type.blogs .block-section .grid:has(> .post-card) {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  counter-reset: folio-post;
-  padding-bottom: 4px;
-}
-.entry-type.blogs .block-section .grid:has(> * > .post-card)::-webkit-scrollbar {
-  display: none;
-}
-.entry-type.blogs .block-section .grid:has(> * > .post-card) > *,
-.entry-type.blogs .block-section .grid:has(> .post-card) > .post-card {
-  flex: 0 0 82%;
-  scroll-snap-align: start;
-  counter-increment: folio-post;
-}
-@media (min-width: 768px) {
-  .entry-type.blogs .block-section .grid:has(> * > .post-card) > *,
-  .entry-type.blogs .block-section .grid:has(> .post-card) > .post-card { flex-basis: 44%; }
-}
-@media (min-width: 1024px) {
-  .entry-type.blogs .block-section .grid:has(> * > .post-card),
-  .entry-type.blogs .block-section .grid:has(> .post-card) { gap: 32px; }
-  .entry-type.blogs .block-section .grid:has(> * > .post-card) > *,
-  .entry-type.blogs .block-section .grid:has(> .post-card) > .post-card { flex-basis: min(30vw, 440px); }
-}
-/* three posts or fewer fill the row on desktop instead of overflowing it */
-@media (min-width: 1024px) {
-  .entry-type.blogs .block-section .grid:has(> * > .post-card):not(:has(> :nth-child(4))) > *,
-  .entry-type.blogs .block-section .grid:has(> .post-card):not(:has(> :nth-child(4))) > .post-card {
-    flex: 1 1 0;
-  }
-}
-.entry-type.blogs .block-section .grid.is-strip-pinned {
-  overflow: visible;
-  scroll-snap-type: none;
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row) {
-  position: relative;
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row)::before {
-  content: counter(folio-post, decimal-leading-zero);
-  display: block;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--heading-font-family);
-  font-size: 3rem;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row) .post-card-media {
-  aspect-ratio: 4 / 5;
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row) .post-card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-  transition: filter 0.5s var(--folio-ease);
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row):hover .post-card-media img {
-  filter: none;
-}
-.entry-type.blogs .grid .post-card:not(.post-card--row) .post-card-title {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  line-height: 0.95;
-}
-
-/* ---------------------------------------------------------------- post list
-   (blogs listing page and list views, .post-list > .post-card--row): a numbered
-   contents index. Each story is a row between Ink rules: a big condensed number, a
-   4:3 photo plate, then meta, the title as a slab, the excerpt and the link. */
-.posts-section .container[class*="max-w-"] {
-  max-width: 1360px;
-}
-.post-list {
-  counter-reset: folio-story;
-  border-top: 1px solid var(--line);
-}
-.post-list > * {
-  counter-increment: folio-story;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-.post-list {
-  gap: 0 !important;
-}
-.post-card.post-card--row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  padding: 28px 0 32px;
-  border: 0 !important;
-  border-bottom: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-.post-card.post-card--row::before {
-  content: counter(folio-story, decimal-leading-zero);
-  font-family: var(--heading-font-family);
-  font-size: 2.5rem;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-}
-.post-card--row .post-card-media {
-  width: 100% !important;
-  max-width: none !important;
-  aspect-ratio: 4 / 3;
-  margin: 0;
-}
-.post-card--row .post-card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.post-card--row .post-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 0 !important;
-}
-.post-card--row .post-card-title {
-  margin: 0;
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-.post-card--row .post-card-title a {
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 2px;
-  transition: background-size 0.35s var(--folio-ease);
-}
-.post-card--row:hover .post-card-title a {
-  background-size: 100% 2px;
-}
-.post-card--row .post-card-text {
-  max-width: 40rem;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--text-body);
-}
-.post-card--row .post-card-foot {
-  margin-top: auto;
-  padding-top: 8px;
-}
-@media (min-width: 768px) {
-  .post-card.post-card--row {
-    grid-template-columns: 64px minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-    gap: 32px;
-    padding-block: 36px;
-  }
-  .post-card.post-card--row::before {
-    font-size: 3rem;
-  }
-  .post-card--row .post-card-body {
-    min-height: 100%;
-    padding-top: 4px !important;
-  }
-}
-@media (min-width: 1024px) {
-  .post-card.post-card--row {
-    grid-template-columns: 96px minmax(0, 4fr) minmax(0, 7fr);
-    gap: 40px;
-  }
-  .post-card.post-card--row::before {
-    font-size: 4rem;
-  }
-}
-
-/* ---------------------------------------------------------------- capability grid
-   A Universal Card block given the CSS class "folio-capabilities" (Block style > CSS
-   classes; custom items, Icon Top). Items 1–4 are the feature tiles, set as a 2×2 block in
-   the middle of a full-bleed ruled grid; every other item is a small capability tile
-   (icon + label) in the cells around them. The grid fades out at both edges. folio.js
-   draws the tiles in from scattered positions as the section scrolls in. */
-.folio-capabilities .container > .grid {
-  --cap-line: rgb(13 13 13 / 0.14);
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(132px, auto);
-  grid-auto-flow: dense;
-  gap: 0 !important;
-  border-top: 1px solid var(--cap-line);
-  border-left: 1px solid var(--cap-line);
-}
-.folio-capabilities .container > .grid > * {
-  min-width: 0;
-  border-right: 1px solid var(--cap-line);
-  border-bottom: 1px solid var(--cap-line);
-}
-/* phones: a 6-column track, so the feature tiles sit two per row and the capability
-   tiles three per row */
-@media (max-width: 767.98px) {
-  .folio-capabilities .container > .grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: minmax(96px, auto);
-  }
-  .folio-capabilities .container > .grid > * {
-    grid-column: span 2;
-  }
-  .folio-capabilities .container > .grid > :nth-child(-n + 4) {
-    grid-column: span 3;
-  }
-  .folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard > div > .block {
-    min-height: 96px;
-  }
-  .folio-capabilities .container > .grid > :nth-child(-n + 4) .universalCard-title {
-    font-size: 1.25rem !important;
-  }
-  .folio-capabilities .container > .grid > :nth-child(-n + 4) .universalCard-content {
-    display: none;
-  }
-  .folio-capabilities .container > .grid > :nth-child(n + 5) .ucard > div {
-    gap: 8px;
-    padding: 10px 6px !important;
-  }
-  .folio-capabilities .container > .grid > :nth-child(n + 5) .universalCard-title {
-    font-size: 0.6875rem !important;
-  }
-}
-@media (min-width: 768px) {
-  .folio-capabilities .container > .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .folio-capabilities .container > .grid > :nth-child(-n + 4) {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-}
-@media (min-width: 1024px) {
-  /* full bleed: the grid runs past the container to both screen edges and fades there */
-  .folio-capabilities .container > .grid {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-auto-rows: 150px;
-    border-left: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-  }
-  .folio-capabilities .container > .grid > :nth-child(1) { grid-column: 3 / span 2; grid-row: 2 / span 2; }
-  .folio-capabilities .container > .grid > :nth-child(2) { grid-column: 5 / span 2; grid-row: 2 / span 2; }
-  .folio-capabilities .container > .grid > :nth-child(3) { grid-column: 3 / span 2; grid-row: 4 / span 2; }
-  .folio-capabilities .container > .grid > :nth-child(4) { grid-column: 5 / span 2; grid-row: 4 / span 2; }
-}
-
-/* small capability tiles: icon over a small label, centred; hover floods the cell with Ink */
-.folio-capabilities .ucard {
-  height: 100%;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-.folio-capabilities .container > .grid > :nth-child(n + 5) .ucard {
-  justify-content: center;
-  background-image: linear-gradient(var(--text-strong), var(--text-strong)) !important;
-  background-repeat: no-repeat !important;
-  background-position: 50% 100% !important;
-  background-size: 100% 0% !important;
-  transition: background-size 0.4s var(--folio-ease);
-}
-.folio-capabilities .container > .grid > :nth-child(n + 5) .ucard > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  height: 100%;
-  padding: 16px 10px !important;
-  text-align: center;
-}
-.folio-capabilities .container > .grid > :nth-child(n + 5) .ucard > div > .block {
-  width: 30px !important;
-  margin: 0 !important;
-}
-.folio-capabilities .container > .grid > :nth-child(n + 5) .universalCard-title {
-  margin: 0 !important;
-  font-family: var(--body-font-family);
-  font-size: 0.8125rem !important;
-  font-stretch: 100%;
-  font-weight: 500 !important;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: var(--text-strong);
-  transition: color 0.25s var(--folio-ease);
-}
-.folio-capabilities [data-icon-mask]::after {
-  transition: background-color 0.25s var(--folio-ease);
-}
-@media (hover: hover) {
-  .folio-capabilities .container > .grid > :nth-child(n + 5) .ucard:hover {
-    background-size: 100% 100% !important;
-  }
-  .folio-capabilities .container > .grid > :nth-child(n + 5) .ucard:hover .universalCard-title {
-    color: var(--surface);
-  }
-  .folio-capabilities .container > .grid > :nth-child(n + 5) .ucard:hover [data-icon-mask]::after {
-    background-color: var(--surface);
-  }
-}
-
-/* feature tiles: a Paper sheet with the photo on top (greyscale, colour on hover), the
-   title as a slab, one line of text and "Explore →" */
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard {
-  background-color: var(--surface-alt) !important;
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard > div {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto auto;
-  height: 100%;
-  padding: 14px !important;
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard > div > .block {
-  width: 100% !important;
-  min-height: 150px;
-  margin: 0 0 14px !important;
-  overflow: hidden;
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard > div > .block > .aspect-square {
-  aspect-ratio: auto;
-  height: 100%;
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-  transition: filter 0.5s var(--folio-ease), transform 0.8s var(--folio-ease);
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard:hover img {
-  filter: none;
-  transform: scale(1.03);
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .universalCard-title {
-  margin: 0 0 6px !important;
-  font-size: clamp(1.5rem, 2vw, 2rem) !important;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500 !important;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .universalCard-content {
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .tw-btn {
-  min-height: 0;
-  margin-top: 10px;
-  padding: 0;
-  border: 0;
-  background: none !important;
-  color: var(--text-strong);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-/* the button's ::after is the card-wide click area, so the arrow goes on ::before */
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .tw-btn::before {
-  content: "→";
-  order: 2;
-  margin-left: 6px;
-  transition: transform 0.3s var(--folio-ease);
-}
-.folio-capabilities .container > .grid > :nth-child(-n + 4) .ucard:hover .tw-btn::before {
-  transform: translateX(5px);
-}
-/* the full-bleed grid is 100vw, which includes the scrollbar: clip the overflow */
-.folio-capabilities .block-section {
-  overflow-x: clip;
-}
-
-/* ---------------------------------------------------------------- CTA band
-   The title as a slab, with a giant ticker of the same words moving across behind it on
-   scroll (folio.js adds .folio-ticker) */
-.cta-box {
-  overflow: hidden;
-}
-.cta-box .cta-title {
-  font-size: clamp(2.5rem, 6vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -0.028em;
-}
-.folio-ticker {
-  position: absolute;
-  left: 0;
-  bottom: -0.1em;
-  z-index: 0;
-  display: flex;
-  gap: 0.35em;
-  white-space: nowrap;
-  font-family: var(--heading-font-family);
-  font-size: clamp(6rem, 18vw, 18rem);
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  color: currentColor;
-  opacity: 0.07;
-  pointer-events: none;
-}
-.cta-box > *:not(.folio-ticker, .folio-grid, .folio-grid-readout) {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------------------------------------------------------- image with text
-   The copy's title as a slab, the photo as a square-cornered plate */
-.split-section .split-grid :is(h2, h3) {
-  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-.split-frame,
-.split-frame :is(img, picture, video) {
-  border-radius: 0 !important;
-}
-.split-frame {
-  overflow: hidden;
 }
 
 /* ---------------------------------------------------------------- hero stats
@@ -2472,10 +1416,6 @@ main {
     max-width: 1360px !important;
   }
 }
-/* the drop cap stays inside its paragraph instead of indenting the next one */
-.article-page .article-body .matrix-container > .entry-type:first-of-type .heading-content-text > p:first-child {
-  display: flow-root;
-}
 .article-page .article-body .block-section > [class*="max-w-"],
 .article-page .article-body .block-section > .container {
   padding-inline: 1rem;
@@ -2488,95 +1428,6 @@ main {
 }
 .article-page .article-body .matrix-container > .entry-type:first-child > .block-section {
   padding-top: 56px !important;
-}
-.article-page .article-body .heading-content-title {
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-}
-.article-page .article-body .heading-content-text {
-  max-width: 40rem;
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--text-body);
-}
-.article-page .article-body .heading-content-text :is(p, ul, ol) {
-  max-width: none;
-  margin-bottom: 1.1em;
-}
-@media (min-width: 1024px) {
-  .article-page .article-body .heading-content > .container {
-    display: grid !important;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 40px;
-    align-items: start;
-  }
-  .article-page .article-body .heading-content-title {
-    grid-column: 1 / 5;
-    position: sticky;
-    top: calc(var(--header-height, 96px) + 24px);
-    margin: 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-  }
-  .article-page .article-body .heading-content-text {
-    grid-column: 5 / 12;
-    max-width: none;
-  }
-}
-/* drop cap on the article's first paragraph */
-.article-page .article-body .matrix-container > .entry-type:first-of-type .heading-content-text > p:first-child::first-letter {
-  float: left;
-  margin: 0.06em 0.12em 0 0;
-  font-family: var(--heading-font-family);
-  font-size: 5.4em;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 0.78;
-  letter-spacing: -0.04em;
-  color: var(--text-strong);
-}
-/* lists: Ink squares and condensed numerals */
-.article-page .article-body .heading-content-text ul {
-  list-style: none;
-  padding-left: 0;
-}
-.article-page .article-body .heading-content-text ul > li {
-  position: relative;
-  padding-left: 22px;
-  margin-bottom: 0.5em;
-}
-.article-page .article-body .heading-content-text ul > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.68em;
-  width: 7px;
-  height: 7px;
-  background-color: var(--text-strong);
-}
-.article-page .article-body .heading-content-text ol {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: folio-ol;
-}
-.article-page .article-body .heading-content-text ol > li {
-  position: relative;
-  padding-left: 40px;
-  margin-bottom: 0.6em;
-  counter-increment: folio-ol;
-}
-.article-page .article-body .heading-content-text ol > li::before {
-  content: counter(folio-ol, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: -0.05em;
-  font-family: var(--heading-font-family);
-  font-size: 1.375em;
-  font-stretch: var(--folio-stretch);
-  font-weight: 500;
-  line-height: 1;
 }
 /* pull quotes */
 .article-page .article-body blockquote {
@@ -2598,11 +1449,6 @@ main {
 .article-page .article-body blockquote p {
   margin: 0;
   font: inherit;
-}
-/* images inside the article: full container width, square-cornered */
-.article-page .article-body .image.entry-type img {
-  width: 100%;
-  border-radius: 0 !important;
 }
 /* comments and the end bar sit on the same 4 / 7 grid */
 .article-page .article-column {
@@ -2654,20 +1500,6 @@ main {
   border-radius: var(--radius-base);
 }
 
-/* ---------------------------------------------------------------- FAQ on the grid
-   The simple accordion (templates/_blocks/accordion.twig: w-full max-w-4xl mx-auto) sits
-   on columns 5–12 under the section head instead of a narrow centred column */
-.entry-type.accordion .container .w-full.max-w-4xl.mx-auto {
-  max-width: none;
-}
-@media (min-width: 1024px) {
-  .entry-type.accordion .container .w-full.max-w-4xl.mx-auto {
-    width: auto;
-    margin-left: calc((100% + 24px) / 3);
-    margin-right: 0;
-  }
-}
-
 /* ---------------------------------------------------------------- newsletter band title */
 .newsletter-section :is(h2, h3).font-heading {
   font-size: clamp(2.5rem, 5.6vw, 5.5rem);
@@ -2676,34 +1508,6 @@ main {
   line-height: 0.9;
   letter-spacing: -0.028em;
   text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------------- heading + content
-   Always left, whatever its CMS alignment (the template sets text-align inline) */
-.heading-content > .container {
-  align-items: flex-start !important;
-}
-.heading-content :is(.heading-content-title, .heading-content-text) {
-  margin-left: 0 !important;
-  text-align: left !important;
-}
-
-/* ---------------------------------------------------------------- listing filter
-   (_components/listing-filter.twig, blog and shop): a ruled toolbar, not a pill */
-.blog-filter-bar {
-  padding: 16px 0;
-  border: 0;
-  border-block: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.blog-filter-bar :is(input, select, .tw-btn) {
-  border-radius: var(--radius-base) !important;
-}
-.blog-filter-bar :is(input, select) {
-  border: 1px solid var(--text-strong);
-  background-color: var(--surface-alt);
 }
 
 /* ---------------------------------------------------------------- critique fixes (2026-11-02)
@@ -2732,15 +1536,7 @@ main {
   display: none;
 }
 /* Leftover soft shapes and decorative yellow the review found */
-.hero-eyebrow,
-.share-btn,
-[class*="share"] > button,
-.product-info .rounded-full,
-.portfolio-head .rounded-full,
-#offcanvasRight button.rounded-full,
-.back-to-top,
-#backToTop,
-[class*="rounded-[50%]"] {
+.hero-eyebrow,[class*="share"] > button,.product-info .rounded-full,.portfolio-head .rounded-full,#offcanvasRight button.rounded-full,#backToTop,[class*="rounded-[50%]"] {
   border-radius: var(--radius-base) !important;
 }
 main [class*="bg-primary/10"],
@@ -2765,36 +1561,6 @@ main .bg-primary\/10 {
 .footer-main img[src*="card"],
 .footer-main img[alt*="ard"] {
   filter: grayscale(1);
-}
-/* Services list view speaks the same slab language as the grid view's index rows */
-.service-list-title {
-  text-transform: uppercase;
-}
-/* Custom items keep no card fill inside the index layout (it left the number flush) */
-.services-gridView .service-card {
-  background-color: transparent !important;
-}
-/* Pull quote: wider measure so it reads as a full-width moment */
-.testimonials-section .grid > :first-child :is(.testimonial-quote, .testimonial-quote p) {
-  max-width: 28ch;
-}
-/* Phones: process numerals and service rows sized for 390px */
-@media (max-width: 767.98px) {
-  .ourProcess :has(> .w-20.h-20)::before {
-    font-size: 3.5rem;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-  }
-  .services-gridView .service-card {
-    grid-template-columns: 28px minmax(0, 1fr) 20px;
-    gap: 8px 12px;
-  }
-}
-
-/* ---------------------------------------------------------------- custom service items
-   The CMS badge ("01") is replaced by the row's own counter in the index layout */
-.services-gridView .service-card-eyebrow {
-  display: none;
 }
 
 /* ---------------------------------------------------------------- desktop dropdown

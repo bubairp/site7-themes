@@ -110,9 +110,6 @@
   -webkit-mask: var(--icon-url) center / contain no-repeat;
   mask: var(--icon-url) center / contain no-repeat;
 }
-.service-card-icon[data-icon-mask] {
-  --icon-inset: 12px;
-}
 
 /* If the accent is too dark on --surface-dark, turn accents white there:
 :is([data-theme="dark"], .product-quote) :is(.text-accent, .text-success, .testimonial-mark) { color: var(--on-dark); }
@@ -185,7 +182,7 @@
     animation: altitude-progress var(--hero-delay, 7000ms) linear both;
   }
   @media (prefers-reduced-motion: reduce) {
-    :is(.altitude-hero-pagination, .altitude-quotes-pagination) .swiper-pagination-bullet-active::before { animation: none; transform: none; }
+    .altitude-hero-pagination .swiper-pagination-bullet-active::before { animation: none; transform: none; }
   }
 }
 @keyframes altitude-drift {
@@ -309,39 +306,6 @@
    12px media, no lift and no shadow; the photo eases in on hover.
    ========================================= */
 @layer components {
-  :is(.project-card, .post-card, .work-card, .service-card, .team-card, .award-card, .ucard) {
-    @apply shadow-none! translate-y-0!;
-  }
-  :is(.project-card-media, .post-card-media, .work-card-media, .team-card-photo, .award-card-media) {
-    @apply overflow-hidden rounded-[var(--radius-card)] bg-surface-alt;
-  }
-  :is(.project-card-media, .post-card-media, .work-card-media, .team-card-photo, .award-card-media) img {
-    @apply transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)];
-  }
-  :is(.project-card, .post-card, .work-card, .team-card, .award-card):hover :is(.project-card-media, .post-card-media, .work-card-media, .team-card-photo, .award-card-media) img {
-    @apply scale-[1.04];
-  }
-  :is(.project-card-title, .post-card-title, .work-card-title, .team-card-name, .award-card-title, .service-card-title) {
-    @apply font-medium tracking-[0.005em] text-strong;
-  }
-  :is(.project-card-meta, .post-card-meta, .post-card-text, .work-card-text, .team-card-role, .award-card-text, .service-card-text) {
-    @apply text-body;
-  }
-  /* Card badges: a pill that hugs its text. Without a width a card's flex column stretched
-     it across the card, and long ones wrapped inside the pill. The fill is a tint of the
-     text colour, so it shows on night, on a Graphite card and on a white one (a Graphite
-     fill vanished on Graphite cards and left the text indented). */
-  :is(.post-card-tag, .work-card-eyebrow, .service-card-eyebrow, .award-card-eyebrow) {
-    @apply inline-flex w-fit max-w-full items-center self-start rounded-full border-0 bg-[color-mix(in_srgb,var(--text-strong)_8%,transparent)] px-2.5 py-0.5 text-[12px] leading-[1.6] font-normal tracking-[0.01em] whitespace-nowrap text-body normal-case;
-  }
-  .text-center > :is(.post-card-tag, .work-card-eyebrow, .service-card-eyebrow, .award-card-eyebrow),
-  .text-center :is(.post-card-body, .work-card-body, .award-card-body) > :is(.post-card-tag, .work-card-eyebrow, .award-card-eyebrow) {
-    @apply self-center;
-  }
-  /* Award list rows: the badge is the row's first column, so plain quiet text there */
-  .award-card--row .award-card-eyebrow {
-    @apply w-auto self-auto rounded-none bg-transparent p-0 text-[13px] whitespace-normal;
-  }
   /* The round arrow on a card corner (the reference's press cards) */
   .project-card-arrow {
     @apply rounded-full bg-surface-dark/70 text-on-dark backdrop-blur-sm;
@@ -353,18 +317,8 @@
   .service-card:hover {
     @apply border-strong/25;
   }
-  .service-card-icon {
-    @apply rounded-[var(--radius-sm)] bg-surface;
-  }
   :is(.service-card-link, .post-card-link, .work-card-link) {
     @apply text-sm font-normal text-strong;
-  }
-  /* Testimonial cards in a grid: graphite panel, regular quote */
-  .testimonial-card {
-    @apply rounded-[var(--radius-card)] border border-line bg-surface-alt shadow-none;
-  }
-  .testimonial-quote {
-    @apply font-normal text-strong not-italic;
   }
   .testimonial-mark {
     @apply text-muted;
@@ -398,39 +352,9 @@
     @apply bg-[var(--surface-dark-hover)];
   }
 }
-
-/* =========================================
-   Scroll reveal: sections and cards rise in as they enter, CSS only (scroll-driven
-   animations; browsers without them simply show everything). Off for reduced motion.
-   ========================================= */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :is([data-reveal], .block-section .section-head, .block-section :is(.project-card, .post-card, .work-card, .service-card, .team-card, .award-card, .testimonial-card, .ucard)) {
-      animation: altitude-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
 @keyframes altitude-reveal {
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: none; }
-}
-
-/* Testimonial carousel: the active bar fills over the autoplay delay */
-@layer components {
-  .altitude-quotes-pagination .swiper-pagination-bullet-active {
-    background: var(--swiper-bullet-bg) !important;
-  }
-  .altitude-quotes-pagination .swiper-pagination-bullet-active::before {
-    content: "";
-    @apply absolute inset-0 origin-left;
-    background: var(--swiper-bullet-active-bg);
-    animation: altitude-progress var(--hero-delay, 7000ms) linear both;
-  }
-  .altitude-quotes:hover .altitude-quotes-pagination .swiper-pagination-bullet-active::before {
-    animation-play-state: paused;
-  }
 }
 
 /* =========================================
@@ -456,12 +380,6 @@
       animation-timeline: --altitude-hero;
       animation-range: exit 0% exit 60%;
     }
-    .block-section :is(.image-with-text, .imageWithText, .single-image) img,
-    .block-section [class*="imageWithText"] img {
-      animation: altitude-settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
   }
 }
 @keyframes altitude-parallax {
@@ -475,56 +393,6 @@
 @keyframes altitude-settle {
   from { transform: scale(1.12); }
   to { transform: scale(1); }
-}
-
-/* =========================================
-   Logo wall: monochrome marks like the reference (white on night, ink on light),
-   full strength on hover
-   ========================================= */
-@layer components {
-  .block-section[class*="clientLogos"] img {
-    @apply opacity-60 brightness-0 invert transition-opacity duration-300 hover:opacity-100;
-  }
-  .bg-\[var\(--cms-bg\)\][style*="--cms-bg:var(--surface-alt)"] [class*="clientLogos"] img,
-  .bg-\[var\(--cms-bg\)\][style*="--cms-bg:var(--surface-alt)"][class*="clientLogos"] img {
-    @apply invert-0 opacity-55;
-  }
-}
-
-/* =========================================
-   Closing call to action (_blocks/ctaBanner): the reference's centred statement. The
-   Theme's default alignment (centre on phones, left on desktop) is centred throughout;
-   an alignment set in the CMS still wins. A background photo is an atmosphere under a
-   night wash, not a haze.
-   ========================================= */
-@layer components {
-  .cta-section .cta-box {
-    @apply rounded-[var(--radius-card-lg)] border border-line;
-  }
-  .cta-section .cta-box:not(.has-bg) {
-    @apply border-0 bg-transparent;
-  }
-  @media (min-width: 1024px) {
-    .cta-section .text-center.lg\:text-left { text-align: center; }
-    .cta-section .justify-center.lg\:justify-start { justify-content: center; }
-    .cta-section .text-center.lg\:text-left :is(.cta-title, .cta-text) { margin-inline: auto; }
-  }
-  .cta-section .cta-title {
-    @apply max-w-[22ch] text-[clamp(2rem,4vw,3rem)] leading-[1.12] font-[450] tracking-[0.005em] text-balance text-strong [&_em]:font-[inherit] [&_em]:not-italic;
-  }
-  .cta-section .cta-text {
-    @apply max-w-[52ch] text-body;
-  }
-  .cta-section .cta-box > .absolute.inset-0 {
-    @apply opacity-45;
-  }
-  .cta-section .cta-box.has-bg::after {
-    content: "";
-    @apply pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(80%_80%_at_50%_50%,rgba(23,23,33,0.35),rgba(23,23,33,0.85))];
-  }
-  .cta-section .cta-box > .grid {
-    @apply z-[2];
-  }
 }
 
 /* =========================================
@@ -560,17 +428,6 @@
 }
 .bg-\[var\(--cms-bg\)\][style*="--cms-bg:var(--surface-alt)"]:not([data-theme="dark"]) .bg-white:not(img) {
   background-color: #ffffff;
-}
-@layer components {
-  /* Recommended plan: night card with a hairline in the button blue; its text is written
-     in --parchment by the Theme, which is the night colour here */
-  .pricingCompare .tw-card.ring-2 {
-    --parchment: var(--on-dark);
-    --color-parchment: var(--on-dark);
-    --tw-ring-color: var(--primary);
-    --tw-ring-shadow: 0 0 0 1px var(--primary);
-    background-color: var(--surface-dark);
-  }
 }
 
 /* =========================================
@@ -608,121 +465,12 @@
    Type discipline (the reference): no tracked capitals and nothing heavier than 500 in
    page content. Unlayered so it beats the uppercase / font-bold utilities.
    ========================================= */
-:is(.block-section, .page-hero, .article-page, .product-page, .portfolio-page, .casestudy-page, footer) :is(.uppercase) {
+:is(.block-section, .page-hero, .article-page, .product-page, .portfolio-page, footer) :is(.uppercase) {
   text-transform: none;
   letter-spacing: 0.01em;
 }
-:is(.block-section, .page-hero, .article-page, .product-page, .portfolio-page, .casestudy-page, footer) :is(.font-bold, .font-extrabold, .font-black, .font-semibold) {
+:is(.block-section, .page-hero, .article-page, .product-page, .portfolio-page, footer) :is(.font-bold, .font-extrabold, .font-black, .font-semibold) {
   font-weight: 500;
-}
-
-/* =========================================
-   Pricing, "cards with features" (the reference's pricing page): the plans are columns of
-   one panel split by hairlines; every plan's button is the tint pill except the recommended
-   one (else the first), which is the blue pill; names and prices at a regular weight.
-   Unlayered: these override flex-gap, rounded and font utilities.
-   ========================================= */
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) {
-  gap: 0;
-  max-width: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card-lg);
-  overflow: hidden;
-  background-color: var(--surface-alt);
-  padding: 0;
-  margin-top: 1.5rem;
-}
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) > div {
-  width: 100%;
-  border-bottom: 1px solid var(--line);
-}
-@media (min-width: 1024px) {
-  .pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) {
-    flex-wrap: nowrap;
-  }
-  .pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) > div {
-    width: auto;
-    flex: 1 1 0;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
-  .pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) > div:last-child {
-    border-right: 0;
-  }
-}
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) .tw-card {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  --tw-ring-shadow: 0 0 #0000;
-}
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) .tw-card .tw-btn {
-  background-color: color-mix(in srgb, #cdddff 15%, transparent);
-  color: var(--text-strong);
-  border-color: transparent;
-}
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) .tw-card.ring-2 .tw-btn,
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:not(:has(.ring-2)) > div:first-child .tw-card .tw-btn {
-  background-color: var(--primary);
-  color: var(--on-primary);
-}
-.pricingCompare .tw-card .bg-primary.rounded-full {
-  background-color: color-mix(in srgb, #cdddff 18%, transparent);
-  color: var(--text-strong);
-  font-weight: 500;
-}
-.pricingCompare .tw-card .text-2xl {
-  font-size: 1.5rem;
-  font-weight: 450;
-}
-.pricingCompare .tw-card .text-4xl {
-  font-size: clamp(1.9rem, 2.6vw, 2.25rem);
-  font-weight: 400;
-}
-
-/* =========================================
-   Image with text (_blocks/imageWithText): the reference's split rows. The picture sits
-   inset on a soft rounded tile, the copy beside it is a modest heading and muted text.
-   ========================================= */
-@layer components {
-  .split-section .split-grid {
-    @apply grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20;
-  }
-  .split-section .split-grid.is-reversed {
-    @apply lg:grid-cols-[1fr_1.15fr];
-  }
-  /* The picture fills its column, no framed tile; "Image border rounded" off keeps it square */
-  .split-section .split-media {
-    @apply overflow-hidden;
-  }
-  /* The frame holds the image, video or embedded player and clips it to these corners */
-  .split-section .split-media :is(.split-frame.is-rounded, .split-image.is-rounded, picture:has(.is-rounded)) {
-    border-radius: var(--radius-card-lg);
-  }
-  .split-section .split-media :is(.split-frame.is-square, .split-image.is-square, picture:has(.is-square)) {
-    border-radius: 0;
-  }
-  .split-section .split-title {
-    @apply m-0 mb-4 text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.25] font-[450] tracking-[0.005em] text-strong [&_em]:font-[inherit] [&_em]:not-italic;
-  }
-  .split-section .split-text {
-    @apply max-w-[48ch] text-base leading-relaxed text-body;
-  }
-  /* Ruled rows. The Theme's tick (sections.css .split-text ul li) sits at a fixed offset from
-     the row's top, which the row padding pushed above the text: centre it on the first line. */
-  .split-section .split-text ul {
-    @apply mt-5 gap-0 border-t border-line;
-  }
-  .split-section .split-text ul li {
-    @apply m-0 border-b border-line py-3.5 ps-8 text-[15px] text-body;
-  }
-  .split-section .split-text ul li::before {
-    top: calc(0.875rem + (1lh - 18px) / 2);
-  }
-  .split-section .split-text ul li::after {
-    top: calc(0.875rem + (1lh - 18px) / 2 + 4px);
-  }
 }
 
 /* Card links (service, post, work cards): the reference's round arrow button. The label stays
@@ -748,14 +496,6 @@
     transform: none;
   }
 }
-/* Inside the joined panel the recommended plan is a column like the others: the Theme writes
-   its text in --parchment, so point that at the section's strong text (light on night,
-   ink on a light interlude) */
-.pricingCompare .flex.flex-wrap.justify-center.gap-6:has(> div > .tw-card) .tw-card.ring-2 {
-  --parchment: var(--text-strong);
-  --color-parchment: var(--text-strong);
-  color: var(--text-body);
-}
 
 /* =========================================
    Client logos (templates/_blocks/clientLogos.twig): the reference's logo wall. Every mark
@@ -766,146 +506,8 @@
 :root {
   --logo-filter: brightness(0) invert(1);
 }
-.logos-section .logo-item {
-  min-height: 0;
-  padding: 0;
-  gap: 12px;
-  border: 0 !important;
-}
-.logos-section .logo-mark {
-  height: auto;
-  filter: var(--logo-filter);
-  opacity: 0.72;
-  transition: opacity 0.3s ease;
-}
-.logos-section .logo-item:hover .logo-mark {
-  filter: var(--logo-filter);
-  opacity: 1;
-}
-/* Sized by their own proportions (the Theme's --logo-* scale): 20–36px tall, 44px from 768 */
-.logos-section {
-  --logo-area: 3600;
-  --logo-min-h: 20px;
-  --logo-max-h: 2.25rem;
-  --logo-max-w: 10rem;
-}
-.logos-section .logo-wordmark {
-  font-size: 1.25rem;
-  font-weight: 450;
-}
-.logos-section .logo-title {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: var(--text-muted);
-}
-@media (min-width: 768px) {
-  .logos-section {
-    --logo-area: 4400;
-    --logo-max-h: 2.75rem;
-  }
-}
-
-/* Slider view: a marquee. The track holds the list twice and moves by half its width, so
-   the loop has no seam; each list carries a trailing gap for the same reason. */
-.logo-marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-}
-.logo-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: altitude-marquee var(--marquee-duration, 45s) linear infinite;
-}
-.logo-marquee:hover .logo-marquee-track {
-  animation-play-state: paused;
-}
-.logo-marquee-list {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  margin: 0;
-  padding: 0 2.5rem 0 0;
-  list-style: none;
-}
-.logo-marquee-list > li {
-  flex: 0 0 auto;
-  width: 8rem;
-  margin: 0;
-  padding: 0;
-}
-.logo-marquee-list > li::before,
-.logo-marquee-list > li::after {
-  content: none;
-}
-@media (min-width: 768px) {
-  .logo-marquee-list {
-    gap: 3.5rem;
-    padding-right: 3.5rem;
-  }
-  .logo-marquee-list > li {
-    width: 10rem;
-  }
-}
 @keyframes altitude-marquee {
   to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo-marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .logo-marquee-track {
-    width: auto;
-    animation: none;
-  }
-  .logo-marquee-list {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 2rem;
-    padding-right: 0;
-  }
-  .logo-marquee-list[aria-hidden="true"],
-  .logo-marquee-list > li[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-/* List view: one centred row that wraps */
-.logos-section .logo-row {
-  align-items: center;
-  gap: 2rem 3.5rem;
-  border: 0;
-}
-.logos-section .logo-row > .logo-item {
-  flex: 0 0 auto;
-  width: 8rem;
-}
-@media (min-width: 768px) {
-  .logos-section .logo-row > .logo-item {
-    width: 10rem;
-  }
-}
-
-/* Grid view: soft tiles tinted from the text colour (Graphite on night, pale grey on a light
-   interlude), a little stronger on hover */
-.logos-section .logo-grid {
-  border: 0;
-}
-.logos-section .logo-grid > .logo-item {
-  min-height: 8.5rem;
-  padding: 1.5rem 1.25rem;
-  border-radius: var(--radius-card);
-  background-color: color-mix(in srgb, var(--text-strong) 5%, transparent);
-  transition: background-color 0.3s ease;
-}
-.logos-section .logo-grid > .logo-item:hover {
-  background-color: color-mix(in srgb, var(--text-strong) 9%, transparent);
-}
-.logos-section .logo-grid {
-  --logo-max-w: 9rem;
 }
 
 /* =========================================
@@ -913,19 +515,6 @@
    prices, tint chips and pills; ratings are quiet starlight, not a second colour
    ========================================= */
 @layer components {
-  .ucard {
-    @apply rounded-[var(--radius-card-lg)];
-  }
-  .ucard :is(img, .ucard-media) {
-    @apply rounded-[var(--radius-card)];
-  }
-  .ucard :is(h2, h3, h4) {
-    @apply font-medium tracking-[0.005em];
-  }
-  .ucard a.tw-btn,
-  .ucard .tw-btn {
-    @apply h-8 rounded-full border-transparent bg-[#cdddff]/15 px-4 text-[13px] text-strong;
-  }
   .product-card-media {
     @apply overflow-hidden rounded-[var(--radius-card)] bg-surface-alt;
   }
@@ -943,10 +532,6 @@
   }
   .product-card-tag {
     @apply rounded-full bg-surface-dark/70 px-2.5 py-0.5 text-[12px] font-normal tracking-[0.01em] text-on-dark normal-case backdrop-blur-sm;
-  }
-  :is(.product-card-rating, .testimonial-rating, .product-rating, .product-stars) :is(i, svg, span) {
-    color: var(--text-muted) !important;
-    fill: currentColor;
   }
 }
 
@@ -1015,75 +600,23 @@
   --color-neutral-950: #14141c;
 }
 
-/* Closing CTA: centre text and buttons on desktop (beats the lg:text-left / lg:justify-start
-   utilities, which a layered rule can't) unless the CMS set an alignment */
-@media (min-width: 1024px) {
-  .cta-section .text-center.lg\:text-left { text-align: center; }
-  .cta-section .justify-center.lg\:justify-start { justify-content: center; }
-}
-.cta-section .text-center.lg\:text-left > .mb-2 { display: flex; justify-content: center; }
-@media (max-width: 1023.98px) {
-  .cta-section .text-center.lg\:text-left > .mb-2 { justify-content: center; }
-}
-
-/* Page banner block: a night wash and starlight text whatever its dark switch */
-.block-section[class*="pageBanner"] .mix-blend-screen,
-.block-section[class*="pageBanner"] .mix-blend-multiply {
-  background-color: rgba(23, 23, 33, 0.62) !important;
-  mix-blend-mode: normal !important;
-}
-.block-section[class*="pageBanner"] :is(.block-heading-title, .block-description) {
-  color: var(--on-dark) !important;
-}
-.block-section[class*="pageBanner"] .block-description {
-  opacity: 0.8;
-}
-
 /* In the components layer on purpose: these override the Theme's !important rules, and
    for !important a layered rule beats an unlayered one. */
 @layer components {
-/* Slider arrows, every slider: one round Graphite button with a hairline, as in the
-   reference; on a light interlude a white one with ink. Unlayered: several templates set
-   !text-white / bg-black/30 utilities on them. */
-:is(.swiper-button-next, .swiper-button-prev, .slider-nav-btn, .album-thumbs-nav, .product-nav) {
-  width: 44px !important;
-  height: 44px !important;
-  border-radius: 9999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background-color: rgba(30, 30, 42, 0.78) !important;
-  color: #ededf3 !important;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: none !important;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-:is(.swiper-button-next, .swiper-button-prev, .slider-nav-btn, .album-thumbs-nav, .product-nav):hover {
-  background-color: #2f2f3f !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
 :is(.swiper-button-next, .swiper-button-prev)::after {
   font-size: 14px !important;
   font-weight: 600;
   color: inherit !important;
 }
-:is(.swiper-button-next, .swiper-button-prev, .slider-nav-btn) i {
+:is(.swiper-button-next, .swiper-button-prev) i {
   font-size: 16px;
   color: inherit !important;
 }
-.bg-\[var\(--cms-bg\)\][style*="--cms-bg:var(--surface-alt)"]:not([data-theme="dark"]) :is(.swiper-button-next, .swiper-button-prev, .slider-nav-btn) {
+.bg-\[var\(--cms-bg\)\][style*="--cms-bg:var(--surface-alt)"]:not([data-theme="dark"]) :is(.swiper-button-next, .swiper-button-prev) {
   background-color: #ffffff !important;
   border-color: #e2e2e8 !important;
   color: #1e1e2a !important;
 }
-}
-
-/* Scroll reveal: in place sooner and a shorter rise, so nothing waits for the reader */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :is([data-reveal], .block-section .section-head, .block-section :is(.project-card, .post-card, .work-card, .service-card, .team-card, .award-card, .testimonial-card, .ucard)) {
-      animation-range: entry 0% entry 35%;
-    }
-  }
 }
 @keyframes altitude-reveal {
   from { opacity: 0; transform: translateY(16px); }
@@ -1276,21 +809,6 @@
    Round 3 fixes (block review)
    ========================================= */
 @layer components {
-  /* Filter pills and tabs (portfolio, shop, gallery): the reference's tabs, a centred row of
-     text tabs on a hairline, the active one in the strong colour with an underline */
-  .filter-pills {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
-    margin: 0 auto 40px;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    border-radius: 0;
-    width: fit-content;
-    max-width: 100%;
-    flex-wrap: wrap;
-  }
   .filter-pill {
     position: relative;
     border: 0 !important;
@@ -1327,27 +845,6 @@
     text-transform: none !important;
     letter-spacing: 0.01em !important;
     font-weight: 400;
-  }
-
-  /* Universal card tags: a tint pill, not a bordered uppercase box */
-  .ucard span.border.bg-white,
-  .ucard span.rounded.border {
-    border: 0 !important;
-    border-radius: 9999px !important;
-    background-color: color-mix(in srgb, #cdddff 15%, transparent) !important;
-    color: var(--text-strong) !important;
-    text-transform: none !important;
-    letter-spacing: 0.01em !important;
-    font-weight: 400 !important;
-  }
-  /* Image overlay cards: the button reads on the photo */
-  .ucard--imageOverlay .tw-btn {
-    background-color: rgba(255, 255, 255, 0.16) !important;
-    color: #ffffff !important;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    position: relative;
-    z-index: 11;
   }
 
   /* Case-study skill tags: the same tint as the card badges (a blue tint all but vanished
@@ -1587,9 +1084,4 @@
    ========================================= */
 .reviews-section .review-stars {
   color: var(--text-strong);
-}
-/* Image/Video with Text at full width keeps Altitude's larger inner corners (the Theme's
-   .split-full rounds only the corners away from the screen edge) */
-.split-section {
-  --split-radius: var(--radius-card-lg);
 }

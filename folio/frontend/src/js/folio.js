@@ -6,7 +6,7 @@
  * - GSAP ScrollTrigger + SplitText: everything that moves with the page. Section titles
  *   rise word by word, leads light up word by word as they scroll through, cards and rows
  *   enter in staggered waves, photos drift inside their frames, dark bands open like
- *   plates, the CTA ticker slides, the hero plate opens, the footer wordmark rises, and a
+ *   plates, the hero plate opens, the footer wordmark rises, and a
  *   reading line runs along the top.
  * Plus the drafting grid (canvas), the logo marquee and the wordmark fit.
  * One library per element. With reduced motion none of the motion runs and every element
@@ -37,7 +37,7 @@ const revealSlabs = () => {
 
 /* Section rules (section heads and hairline lists) draw in from the left */
 const drawRules = () => {
-  inView('.section-head, .service-list', (el) => {
+  inView('.section-head', (el) => {
     el.classList.add('is-drawn');
   }, { amount: 0.6 });
 };
@@ -64,7 +64,7 @@ const marquees = () => {
   });
 };
 
-/* Drafting grid: a hairline grid on a canvas behind the hero slab and the Carbon CTA band.
+/* Drafting grid: a hairline grid on a canvas behind the hero slab.
    With a mouse, the cells under the pointer fill (Dust on Stone, a Sheet tint on Carbon) and fade out behind it, thin crosshair lines follow the pointer and a small
    readout gives its position in grid units. Touch and reduced motion get the still grid.
    Draws only while the pointer is over it or cells are still fading, and only on screen. */
@@ -80,7 +80,7 @@ const draftingGrid = (host, interactive) => {
   host.append(readout);
 
   const ctx = canvas.getContext('2d');
-  const dark = host.matches('.cta-box') || host.closest('[data-theme="dark"]');
+  const dark = host.closest('[data-theme="dark"]');
   const line = dark ? 'rgba(244,243,238,0.08)' : 'rgba(13,13,13,0.07)';
   const fill = dark ? '244,243,238' : '169,166,151';
   const hair = dark ? 'rgba(244,243,238,0.35)' : 'rgba(13,13,13,0.35)';
@@ -176,7 +176,7 @@ const draftingGrid = (host, interactive) => {
 
 const initDraftingGrids = () => {
   const interactive = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
-  document.querySelectorAll('.hero-folio-slide, .cta-section:not([data-theme="dark"]) .cta-box:not(.has-bg)')
+  document.querySelectorAll('.hero-folio-slide')
     .forEach((host) => draftingGrid(host, interactive));
 };
 initDraftingGrids();
@@ -232,9 +232,9 @@ const scrollScenes = () => {
     });
   });
 
-  // Section titles (and banner / CTA / heading-block titles): words rise out of a mask,
-  // staggered, as the title comes into view
-  document.querySelectorAll('.section-title, .heading-content-title, .page-hero-title, .cta-title, .split-section .split-grid :is(h2, h3), .folio-article-title, .portfolio-title, .newsletter-section :is(h2, h3).font-heading').forEach((title) => {
+  // Section titles (and banner titles): words rise out of a mask, staggered, as the title
+  // comes into view
+  document.querySelectorAll('.section-title, .page-hero-title, .folio-article-title, .portfolio-title, .newsletter-section :is(h2, h3).font-heading').forEach((title) => {
     const split = SplitText.create(title, { type: 'words', mask: 'words' });
     gsap.from(split.words, {
       yPercent: 110,
@@ -245,31 +245,17 @@ const scrollScenes = () => {
     });
   });
 
-  // The pull quote (one per page at most) inks in word by word while it scrolls into the
-  // reading zone; it is fully inked by the time it reaches the upper third. Leads are not
-  // scrubbed: body copy must be readable the moment it is on screen.
-  document.querySelectorAll('.testimonials-section .grid > :first-child:not(:only-child) .testimonial-quote').forEach((text) => {
-    const split = SplitText.create(text, { type: 'words' });
-    gsap.fromTo(split.words, { opacity: 0.3 }, {
-      opacity: 1,
-      ease: 'none',
-      stagger: 0.1,
-      scrollTrigger: { trigger: text, start: 'top 85%', end: 'bottom 70%', scrub: true },
-    });
-  });
-
   // Cards, rows, steps, quotes, logos: rise in staggered waves. Opacity only (never
   // visibility), so screen readers and find-in-page still reach content that has not
   // scrolled in yet; anything already above the viewport is shown at once.
   const items = [
-    '.service-card', '.service-list-row', '.post-card', '.project-card', '.work-card',
-    '.ucard', '.testimonial-card', '.tw-accordion-item', '.process-container-inner > *',
-    '.team-section .grid > *', '.logo-grid > .logo-item', '.split-grid > *',
-    '.product-card', '.gallery-section .grid > *', '.cta-box',
+    '.service-card', '.post-card', '.project-card', '.work-card',
+    '.logo-grid > .logo-item', '.split-grid > *',
+    '.product-card', '.gallery-section .grid > *',
   ].join(', ');
   const fold = window.innerHeight;
   const targets = gsap.utils.toArray(items)
-    .filter((el) => !el.closest('.hero-folio, .headerMain, .folio-capabilities'))
+    .filter((el) => !el.closest('.hero-folio, .headerMain'))
     .filter((el) => el.getBoundingClientRect().top > fold * 0.9);
   gsap.set(targets, { y: 28, opacity: 0 });
   const reveal = (batch) => {
@@ -285,7 +271,7 @@ const scrollScenes = () => {
   });
 
   // Photos drift a little inside their frames (scale 1.06 keeps faces in frame)
-  document.querySelectorAll('.split-frame, .img-zoom-wrapper, .post-card-media, .project-card-media, .work-card-media, .page-hero-media, .folio-article-cover').forEach((frame) => {
+  document.querySelectorAll('.img-zoom-wrapper, .post-card-media, .project-card-media, .work-card-media, .page-hero-media, .folio-article-cover').forEach((frame) => {
     const img = frame.querySelector('img, video');
     if (!img) return;
     frame.style.overflow = 'hidden';
@@ -303,27 +289,6 @@ const scrollScenes = () => {
       clipPath: 'inset(0% 0% 0% 0%)',
       ease: 'none',
       scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 30%', scrub: 0.6 },
-    });
-  });
-
-  // CTA band: a giant ticker of its own title slides across behind it
-  document.querySelectorAll('.cta-box').forEach((box) => {
-    const title = box.querySelector('.cta-title');
-    if (!title) return;
-    const ticker = document.createElement('div');
-    ticker.className = 'folio-ticker';
-    ticker.setAttribute('aria-hidden', 'true');
-    const words = title.textContent.trim();
-    for (let i = 0; i < 4; i++) {
-      const span = document.createElement('span');
-      span.textContent = `${words} —`;
-      ticker.append(span);
-    }
-    box.append(ticker);
-    gsap.fromTo(ticker, { xPercent: 0 }, {
-      xPercent: -35,
-      ease: 'none',
-      scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
 
@@ -395,34 +360,6 @@ const scrollScenes = () => {
     });
   });
 
-  // Journal strip (blogs grid view): on desktop the section pins under the header and the
-  // strip of posts slides left by exactly its overflow while you scroll. Phones keep the
-  // native swipe row (folio.css).
-  gsap.matchMedia().add('(min-width: 1024px)', () => {
-    const header = () => document.querySelector('.headerMain')?.offsetHeight || 0;
-    const made = [];
-    document.querySelectorAll('.entry-type.blogs .block-section .grid').forEach((strip) => {
-      if (!strip.querySelector('.post-card')) return;
-      const dist = () => strip.scrollWidth - strip.clientWidth;
-      // pin only when there is a real journey (a quarter screen or more of overflow)
-      if (dist() < window.innerWidth * 0.25) return;
-      strip.classList.add('is-strip-pinned');
-      made.push(strip);
-      gsap.to(strip, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: strip.closest('.block-section'),
-          start: () => `top ${header()}px`,
-          end: () => `+=${dist()}`,
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
-    return () => made.forEach((strip) => strip.classList.remove('is-strip-pinned'));
-  });
   ScrollTrigger.sort();
 
   // Reading line along the top edge
