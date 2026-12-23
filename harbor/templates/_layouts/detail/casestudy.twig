@@ -2,7 +2,6 @@
 	Split hero (copy and calls to action beside the cover), then two columns: a sticky
 	facts card with a graphite call to action beside the story. Related case studies as
 	in the default layout. Styled with Tailwind role utilities; reads the same fields. -#}
-{% set pageStyle = entry.pageStyle.one() %}
 
 {% if casestudy %}
 	{% set listing = craft.entries().section('standardPages').slug('case-studies').one() %}

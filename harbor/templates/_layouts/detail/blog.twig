@@ -3,7 +3,6 @@
 	rounded cover, then two columns: a sticky aside (author, tags, share, back) beside the
 	story; on phones the aside follows the story. Comments, closing CTA and related posts
 	as in the default layout. Styled with Tailwind role utilities; reads the same fields. -#}
-{% set pageStyle = entry.pageStyle.one() %}
 
 {% if blog %}
 	{% set listing = craft.entries().section('standardPages').slug('blogs').one() %}
@@ -85,7 +84,7 @@
 					<div class="article-body pt-0 lg:pt-0 [&_.container]:max-w-none [&_.container]:px-0">{{ bodyHtml }}</div>
 					{% if generalEntry.displayBlogReview is defined and generalEntry.displayBlogReview|length %}
 						<div class="article-comments">
-							{% include "_components/comments" with { commentHandler: 'blogReviews', activeUserReply: generalEntry.activeUserReplyBlog, pageStyle: pageStyle } %}
+							{% include "_components/comments" with { commentHandler: 'blogReviews', activeUserReply: generalEntry.activeUserReplyBlog } %}
 						</div>
 					{% endif %}
 					<div class="article-end mt-2">

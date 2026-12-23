@@ -4,7 +4,6 @@
 	tiles, then the story blocks and the "More work" slider as in the default layout.
 	Reads the same fields; no new ones. Tailwind role utilities only. -#}
 {% import "_macros/images" as images %}
-{% set pageStyle = entry.pageStyle.one() %}
 
 {% if portfolio %}
 	{% embed "_components/page-style" with { owner: entry, pageClass: 'portfolio-page' } %}{% block body %}
@@ -14,7 +13,7 @@
 		{% set tags = portfolio.tags.all() %}
 		{% set clientLogo = portfolio.clientLogo.one() ?? null %}
 		{% set covers = portfolio.featureImage.all() %}
-		{% set width = (pageStyle ? pageStyle.SingleMatrixContainerWidth.value : 'container')|replace({'container-small': 'max-w-4xl mx-auto px-4', 'container': 'container mx-auto px-4'}) %}
+		{% set width = 'container mx-auto px-4' %}
 
 		{# Spec table (Client / Industry / Services / Year …): a value's first line is the
 		   headline, further lines sit underneath in a smaller size (as the default) #}
