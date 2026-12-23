@@ -9,11 +9,11 @@
 
 <header class="article-hero folio-article {{ image ? 'has-cover' : 'no-cover' }}">
 	<div class="container mx-auto px-4">
-		{% include "_components/breadcrumbs" with { inline: true, element: element } %}
+		{% if not (pageBanner ?? false) %}{% include "_components/breadcrumbs" with { inline: true, element: element } %}{% endif %}
 		{% if eyebrow ?? false %}
 			<div class="folio-article-eyebrow">{{ eyebrow|raw }}</div>
 		{% endif %}
-		<h1 class="article-title folio-article-title">{{ title }}</h1>
+		{% if not (pageBanner ?? false) %}<h1 class="article-title folio-article-title{{ pageH1Hidden(element) ? ' sr-only' }}">{{ pageH1(element, title) }}</h1>{% endif %}
 		{% if (lead ?? false) or (meta ?? false) %}
 			<div class="folio-article-foot">
 				{% if lead ?? false %}

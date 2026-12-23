@@ -10,7 +10,7 @@
 	{% embed "_components/page-style" with { owner: entry, pageClass: 'article-page' } %}{% block body %}
 		{% import "_macros/images" as images %}
 		{% set tags = casestudy.tags.all() %}
-		{% set cover = casestudy.featureImage.one() ?? casestudy.image.one() ?? null %}
+		{% set cover = (bannerHidden ?? false) ? null : (casestudy.featureImage.one() ?? casestudy.image.one() ?? null) %}
 		{% set lead = (casestudy.projectLead ?? null) ? casestudy.projectLead.one() : null %}
 		{% set factLabel = 'text-xs font-semibold uppercase tracking-[0.06em] text-muted' %}
 
@@ -18,12 +18,12 @@
 			<div class="container mx-auto px-4">
 				<div class="grid items-center gap-10 {{ cover ? 'lg:grid-cols-2 lg:gap-16' }}">
 					<div>
-						<div class="mb-6">{% include "_components/breadcrumbs" with { inline: true, element: casestudy } %}</div>
+						{% if not (pageBanner ?? false) %}<div class="mb-6">{% include "_components/breadcrumbs" with { inline: true, element: casestudy } %}</div>{% endif %}
 						<div class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
 							<span class="article-pill">{{ 'Case study'|t }}</span>
 							{% if casestudy.industry %}<span>{{ casestudy.industry }}</span>{% endif %}
 						</div>
-						<h1 class="m-0 max-w-[20ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.07] tracking-[-0.025em] text-strong">{{ casestudy.title }}</h1>
+						{% if not (pageBanner ?? false) %}<h1 class="m-0 max-w-[20ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.07] tracking-[-0.025em] text-strong{{ pageH1Hidden(casestudy) ? ' sr-only' }}">{{ pageH1(casestudy) }}</h1>{% endif %}
 						{% if casestudy.shortDescription %}
 							<p class="mt-5 max-w-[62ch] text-xl leading-relaxed text-body">{{ casestudy.shortDescription }}</p>
 						{% endif %}

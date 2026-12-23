@@ -12,7 +12,7 @@
 		{% import "_macros/images" as images %}
 		{% set byline = (blog.postAuthor ?? null) ? blog.postAuthor.one() : null %}
 		{% set photo = byline and (byline.image ?? null) ? byline.image.one() : null %}
-		{% set cover = blog.image.one() %}
+		{% set cover = (bannerHidden ?? false) ? null : (blog.featureImage.one() ?? blog.image.one() ?? null) %}
 		{% set tags = blog.tags.all() %}
 		{% set bodyHtml %}{% include "_includes/matrix-container" with { entry: blog, cache_key: 'entry-' ~ blog.id } %}{% endset %}
 		{% set words = bodyHtml|striptags|split(' ')|filter(w => w|trim|length)|length %}
@@ -21,7 +21,7 @@
 
 		<header class="bg-surface-alt border-b border-line pt-10 {{ cover ? 'pb-40' : 'pb-14' }}">
 			<div class="container mx-auto px-4">
-				<div class="mb-6">{% include "_components/breadcrumbs" with { inline: true, element: blog } %}</div>
+				{% if not (pageBanner ?? false) %}<div class="mb-6">{% include "_components/breadcrumbs" with { inline: true, element: blog } %}</div>{% endif %}
 				<div class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
 					{% for cat in blog.blogCategories.all() %}
 						<a class="article-pill" href="{{ listingUrl }}?category={{ cat.slug }}">{{ cat.title }}</a>
@@ -30,7 +30,7 @@
 					<span class="size-[3px] rounded-full bg-current" aria-hidden="true"></span>
 					<span>{{ minutes }} {{ 'min read'|t }}</span>
 				</div>
-				<h1 class="m-0 max-w-[20ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.07] tracking-[-0.025em] text-strong">{{ blog.title }}</h1>
+				{% if not (pageBanner ?? false) %}<h1 class="m-0 max-w-[20ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.07] tracking-[-0.025em] text-strong{{ pageH1Hidden(blog) ? ' sr-only' }}">{{ pageH1(blog) }}</h1>{% endif %}
 				{% if blog.shortDescription %}
 					<p class="mt-5 max-w-[62ch] text-xl leading-relaxed text-body">{{ blog.shortDescription }}</p>
 				{% endif %}

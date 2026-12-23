@@ -12,7 +12,7 @@
 		{% set cats = portfolio.portfolioCategories.all() %}
 		{% set tags = portfolio.tags.all() %}
 		{% set clientLogo = portfolio.clientLogo.one() ?? null %}
-		{% set covers = portfolio.featureImage.all() %}
+		{% set covers = (bannerHidden ?? false) ? [] : portfolio.featureImage.all() %}
 		{% set width = 'container mx-auto px-4' %}
 
 		{# Spec table (Client / Industry / Services / Year …): a value's first line is the
@@ -35,7 +35,7 @@
 				{% if clientLogo %}
 					<div class="mb-6 inline-flex h-11 items-center rounded-full border border-white/15 bg-white px-4">{{ images.singleImg(clientLogo, 240, {}, 'h-6 w-auto', { alt: portfolio.title }) }}</div>
 				{% endif %}
-				<h1 class="m-0 max-w-[18ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.03em] text-on-dark">{{ portfolio.title }}</h1>
+				{% set _titleTag = (pageBanner ?? false) ? 'h2' : 'h1' %}<{{ _titleTag }} class="m-0 max-w-[18ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.03em] text-on-dark{{ pageH1Hidden(portfolio) ? ' sr-only' }}">{{ pageH1(portfolio) }}</{{ _titleTag }}>
 				{% if portfolio.shortDescription|length %}
 					<p class="mt-6 max-w-[58ch] text-lg leading-relaxed text-on-dark/75 md:text-xl">{{ portfolio.shortDescription }}</p>
 				{% endif %}
